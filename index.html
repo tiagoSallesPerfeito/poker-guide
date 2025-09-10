@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poker Assistant - Guia Completo</title>
+    <meta name="description" content="Guia completo de poker com estratégias pré-flop e pós-flop, defesa do big blind e um glossário de termos essenciais.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/google/glowing-poker-assistant/main/poker_icon.png">
+</head>
+<body>
+
+    <header role="banner">
+        <h1>Guia de Poker</h1>
+        <nav aria-label="Navegação Principal">
+            <ul>
+                <li><a href="#pre-flop">Pré-Flop</a></li>
+                <li><a href="#pos-flop">Pós-Flop</a></li>
+                <li><a href="#bb-defense">Defesa do BB</a></li>
+                <li><a href="#glossario">Glossário</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main role="main">
+        <section id="pre-flop">
+            <h2>Guia de Ranges Pré-Flop</h2>
+            <p>Selecione sua posição para ver as mãos que deve abrir com raise.</p>
+            
+            <div class="positions" role="group" aria-label="Ranges por Posição">
+                <button type="button" data-range="utg" class="position-button active">UTG</button>
+                <button type="button" data-range="mp" class="position-button">MP</button>
+                <button type="button" data-range="co" class="position-button">CO</button>
+                <button type="button" data-range="btn" class="position-button">BTN</button>
+                <button type="button" data-range="bb" class="position-button">BB</button>
+            </div>
+
+            <div id="ranges-container" role="region" aria-live="polite">
+                <article id="utg-range" class="range-container visible" aria-labelledby="utg-heading">
+                    <h3 id="utg-heading">UTG (Under the Gun)</h3>
+                    <p>Range bem **tight** e sólido.</p>
+                    <ul>
+                        <li><strong>Pares:</strong> 88+</li>
+                        <li><strong>Suited:</strong> AQs+, AJs, KQs</li>
+                        <li><strong>Offsuit:</strong> AK, AQo</li>
+                    </ul>
+                </article>
+
+                <article id="mp-range" class="range-container hidden" aria-labelledby="mp-heading">
+                    <h3 id="mp-heading">MP (Middle Position)</h3>
+                    <p>Range um pouco mais **solto**.</p>
+                    <ul>
+                        <li><strong>Pares:</strong> 77+</li>
+                        <li><strong>Suited:</strong> AJs+, AQs, KQs, KJs, QJs</li>
+                        <li><strong>Offsuit:</strong> AK, AQo</li>
+                    </ul>
+                </article>
+
+                <article id="co-range" class="range-container hidden" aria-labelledby="co-heading">
+                    <h3 id="co-heading">CO (Cutoff)</h3>
+                    <p>Range bem mais **solto** e divertido.</p>
+                    <ul>
+                        <li><strong>Pares:</strong> 55+</li>
+                        <li><strong>Suited:</strong> A8s+, KTs+, QTs+, JTs, T9s, 98s, 87s</li>
+                        <li><strong>Offsuit:</strong> ATo+, KQo</li>
+                    </ul>
+                </article>
+                
+                <article id="btn-range" class="range-container hidden" aria-labelledby="btn-heading">
+                    <h3 id="btn-heading">BTN (Button)</h3>
+                    <p>Range mais **largo da mesa** (tem posição).</p>
+                    <ul>
+                        <li><strong>Pares:</strong> 22+</li>
+                        <li><strong>Suited:</strong> A2s+, K9s+, Q9s+, J9s+, T8s+, 98s, 87s, 76s</li>
+                        <li><strong>Offsuit:</strong> A8o+, KTo+, QTo+, JTo</li>
+                    </ul>
+                </article>
+                
+                <article id="bb-range" class="range-container hidden" aria-labelledby="bb-heading">
+                    <h3 id="bb-heading">BB (Big Blind)</h3>
+                    <p>Você **não abre raise**, apenas defende contra raises.</p>
+                    <ul>
+                        <li><strong>Mãos para pagar (call) vs CO/BTN:</strong>
+                            <ul>
+                                <li>Todos os pares (22+)</li>
+                                <li>A2s+</li>
+                                <li>Broadways suited (K9s+, Q9s+, J9s+)</li>
+                                <li>Conectores suited (T9s–65s)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Mãos para 3-bet (re-raise) por valor:</strong>
+                            <ul>
+                                <li>TT+, AQ+, AK (vs CO/BTN)</li>
+                                <li>JJ+, AQs+, AKo (vs MP)</li>
+                                <li>QQ+, AKs, AKo (vs UTG)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="pos-flop">
+            <h2>Estratégia Pós-Flop</h2>
+            <p>O jogo pós-flop começa depois que as três primeiras cartas são viradas. A estratégia muda bastante dependendo se você foi o jogador que abriu com raise pré-flop (tem a **iniciativa**) ou se apenas pagou (não tem a iniciativa).</p>
+            
+            <article>
+                <h3>1. Jogando com a Iniciativa (Você abriu com raise)</h3>
+                <p>Ter a iniciativa te dá o poder de fazer uma aposta de continuação (c-bet). Sua estratégia principal aqui é a **c-bet**.</p>
+                
+                <h4>O que é c-bet (continuation bet)?</h4>
+                <p>É uma aposta feita no flop pelo jogador que fez o último raise antes do flop. O objetivo é continuar a pressão e tentar ganhar o pote ali mesmo, sem precisar ver mais cartas.</p>
+                
+                <h4>Quando fazer uma c-bet?</h4>
+                <ul>
+                    <li><strong>Com Mão de Valor:</strong> Quando seu flop conecta bem com sua mão (Ex: você tem **A♥ K♥** e o flop vem **A♣ 7♦ 2♠**).</li>
+                    <li><strong>Com Blefe:</strong> Em boards que favorecem o seu range de mãos, mesmo que você não tenha acertado nada.</li>
+                    <li><strong>Contra um Único Oponente:</strong> A c-bet funciona muito bem quando você está em "heads-up" (contra apenas um jogador).</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>2. Jogando sem a Iniciativa (Você apenas pagou o raise)</h3>
+                <p>Nesse caso, sua estratégia é mais reativa. Você deve jogar de forma mais controlada, sem tentar blefar com frequência.</p>
+
+                <h4>O que fazer no flop?</h4>
+                <ul>
+                    <li><strong>Se acerta uma mão forte (Top Pair, Trinca):</strong> Geralmente pague a aposta do vilão (check-call) ou aposte (raise) se você estiver em posição.</li>
+                    <li><strong>Se não acerta nada:</strong> Quase sempre a melhor opção é dar **check-fold** (passar e desistir da mão se o oponente apostar). Evite blefes caros fora de posição.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h4>Tamanho das Apostas (Sizing) - Guia para Iniciantes</h4>
+                <p>Para simplificar, use tamanhos de aposta consistentes:</p>
+                <ul>
+                    <li><strong>No Flop:</strong> Use uma aposta pequena, cerca de **⅓ do pote**.</li>
+                    <li><strong>No Turn:</strong> Se for continuar apostando, aumente para **½ do pote**.</li>
+                    <li><strong>No River:</strong> Se sua mão ainda for a melhor, aposte entre **½ e ¾ do pote**.</li>
+                </ul>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="bb-defense">
+            <h2>Defesa do Big Blind</h2>
+            <p>A defesa do BB é importante porque você já tem 1 big blind investido no pote. A força da sua defesa depende da posição de onde veio o raise inicial.</p>
+            
+            <article>
+                <h3>Contra UTG (Under the Gun)</h3>
+                <p>Defenda apenas com mãos premium.</p>
+                <ul>
+                    <li><strong>Pagar (Call):</strong> Pares de 22+ e algumas mãos fortes como AJs+, KQs e AQo.</li>
+                    <li><strong>3-bet (Re-raise):</strong> QQ+, AKs, AKo.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>Contra MP (Middle Position)</h3>
+                <p>O range de MP é um pouco mais solto, então você pode defender mais mãos.</p>
+                <ul>
+                    <li><strong>Pagar (Call):</strong> Pares de 22+, A9s+, KJs+, QJs, JTs e suited connectors 98s+.</li>
+                    <li><strong>3-bet (Re-raise):</strong> JJ+, AQs+, AKo.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>Contra CO (Cutoff)</h3>
+                <p>O range do CO já é bem mais amplo, o que permite uma defesa mais larga.</p>
+                <ul>
+                    <li><strong>Pagar (Call):</strong> Pares de 22+, A2s+, K9s+, QTs+, JTs, T9s, 98s, 87s, 76s, além de mãos offsuit como ATo+ e KQo.</li>
+                    <li><strong>3-bet (Re-raise):</strong> TT+, AQo+, AJs+, KQs.</li>
+                </ul>
+            </article>
+
+            <article>
+                <h3>Contra BTN (Button)</h3>
+                <p>O BTN tem o range mais largo da mesa, então você pode defender uma quantidade grande de mãos.</p>
+                <ul>
+                    <li><strong>Pagar (Call):</strong> Pares de 22+, A2s+, K7s+, Q9s+, J9s+, T8s+, 98s, 87s, 76s, 65s. Mãos offsuit como A8o+, KTo+, QTo+, JTo também são boas para pagar.</li>
+                    <li><strong>3-bet (Re-raise):</strong> 99+, ATs+, AJo+, KQo. É possível também fazer 3-bet de blefe com suited aces fracos (A5s-A2s) ou broadways suited medianos.</li>
+                </ul>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="glossario">
+            <h2>Glossário de Poker</h2>
+            <dl>
+                <dt><strong>3-bet:</strong></dt>
+                <dd>O terceiro "bet" (aposta). É um re-raise sobre o primeiro raise (open-raise) de outro jogador antes do flop. Exemplo: Jogador A aposta 2.5x e você 3-beta para 8x.</dd>
+                
+                <dt><strong>C-bet (Continuation Bet):</strong></dt>
+                <dd>Aposta de continuação. É uma aposta feita no flop pelo jogador que fez o último raise antes do flop, para manter a pressão.</dd>
+                
+                <dt><strong>Raise:</strong></dt>
+                <dd>Aumento. É a ação de aumentar o valor da aposta de um jogador anterior.</dd>
+                
+                <dt><strong>Call:</strong></dt>
+                <dd>Pagar. É a ação de igualar a aposta de um jogador anterior.</dd>
+
+                <dt><strong>Fold:</strong></dt>
+                <dd>Desistir. É a ação de jogar suas cartas fora e desistir da mão.</dd>
+                
+                <dt><strong>Suited (s):</strong></dt>
+                <dd>Mãos com cartas do mesmo naipe. Ex: A♠ K♠.</dd>
+                
+                <dt><strong>Offsuit (o):</strong></dt>
+                <dd>Mãos com cartas de naipes diferentes. Ex: A♠ K♦.</dd>
+                
+                <dt><strong>Range:</strong></dt>
+                <dd>A gama de mãos que um jogador pode ter em uma determinada situação.</dd>
+                
+                <dt><strong>Board:</strong></dt>
+                <dd>As cartas comunitárias que são viradas no flop, turn e river.</dd>
+
+                <dt><strong>UTG (Under the Gun):</strong></dt>
+                <dd>A posição mais cedo na mesa, o primeiro jogador a agir após os blinds. Tem um range de mãos mais "tight" (fechado) por ter muitos jogadores a agir depois.</dd>
+
+                <dt><strong>MP (Middle Position):</strong></dt>
+                <dd>As posições do meio da mesa. O range de mãos é um pouco mais "solto" do que o de UTG.</dd>
+
+                <dt><strong>CO (Cutoff):</strong></dt>
+                <dd>A posição antes do botão (BTN). Tem um range de mãos amplo por estar em uma posição favorável.</dd>
+
+                <dt><strong>BTN (Button):</strong></dt>
+                <dd>O "botão". É a posição mais vantajosa da mesa porque você sempre age por último após o flop, podendo ver o que todos os outros jogadores fazem antes de você.</dd>
+                
+                <dt><strong>BB (Big Blind):</strong></dt>
+                <dd>O "Big Blind". Posição obrigatória. Você já coloca fichas no pote antes das cartas serem distribuídas e defende contra os raises dos outros jogadores.</dd>
+            </dl>
+        </section>
+    </main>
+
+    <a href="#top" class="back-to-top" aria-label="Voltar ao topo">↑</a>
+
+    <footer>
+        <p>Criado por Tiago Salles Perfeito.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
